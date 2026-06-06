@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry Training Assessment Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navigation-bar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="switchView('home-view')">
+                <span>Apex Edge Core</span>
+            </div>
+            <ul class="nav-menu">
+                <li><button class="nav-link-btn" onclick="switchView('home-view')">Home Space</button></li>
+                <li><button class="nav-link-btn" onclick="openAuth('student')">Student Portal</button></li>
+                <li><button class="nav-link-btn" onclick="openAuth('admin')">Admin Portal</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="timer-banner" id="global-timer-banner">
+        <div class="timer-wrapper">
+            <span class="timer-label">Remaining Duration</span>
+            <span id="countdown-clock">20:00</span>
+        </div>
+    </header>
+
+    <main class="main-content-container">
+
+        <section id="home-view" class="view-section active-view">
+            <div class="content-card animate-fade">
+                <h2>Industry-Ready Competency Verification</h2>
+                <p>Modern embedded systems and IoT ecosystems require rigorous technical understanding. This platform bridges the gap between theoretical knowledge and field deployment demands by analyzing realistic edge engineering dilemmas.</p>
+                <p>Significance of this verification portal</p>
+                <ul>
+                    <li>Evaluates hardware and firmware architectural design decisions under specific structural constraints</li>
+                    <li>Validates debugging capabilities regarding complex timing, signal integrity, and concurrency patterns</li>
+                    <li>Ensures proficiency in communication protocols, low-power optimization, and hardware-software integration</li>
+                    <li>Provides actionable telemetry metrics for academic supervisors and corporate training managers</li>
+                </ul>
+                <div class="action-row">
+                    <button class="btn-primary" onclick="openAuth('student')">Access Student Assessments</button>
+                    <button class="btn-secondary" onclick="openAuth('admin')">Access Administrative Telemetry</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="auth-view" class="view-section">
+            <div class="content-card platform-form-card">
+                <h2 id="auth-view-title">Portal Gateway</h2>
+                <form id="auth-form" onsubmit="executeAuthentication(event)">
+                    <div class="form-element">
+                        <label for="auth-username">Identity Key or Email</label>
+                        <input type="text" id="auth-username" required autocomplete="username">
+                        <span class="field-error-msg" id="auth-credential-error">Invalid validation keys supplied. Use authorized credentials.</span>
+                    </div>
+                    <div class="form-element">
+                        <label for="auth-password">Security Password</label>
+                        <input type="password" id="auth-password" required autocomplete="current-password">
+                    </div>
+                    <div class="action-row">
+                        <button type="submit" class="btn-primary">Verify Identity</button>
+                        <button type="button" class="btn-secondary" onclick="switchView('home-view')">Return Home</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="profile-view" class="view-section">
+            <div class="content-card platform-form-card">
+                <h2>Candidate Profile and Topic Assignment</h2>
+                <form id="profile-registration-form" onsubmit="initializeAssessmentCycle(event)">
+                    <div class="form-element">
+                        <label for="student-fullname">Full Name</label>
+                        <input type="text" id="student-fullname" required>
+                    </div>
+                    <div class="form-element">
+                        <label for="student-rollno">Roll Number</label>
+                        <input type="text" id="student-rollno" required>
+                    </div>
+                    <div class="form-element">
+                        <label for="student-demographics">Academic Year, Department, and Section</label>
+                        <input type="text" id="student-demographics" placeholder="Example: Third Year ECE A" required>
+                    </div>
+                    <div class="form-element">
+                        <label for="assessment-topic-selection">Target Examination Domain</label>
+                        <select id="assessment-topic-selection" required></select>
+                    </div>
+                    <div class="action-row">
+                        <button type="submit" class="btn-primary">Initialize Automated Examination</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="quiz-view" class="view-section">
+            <div class="content-card">
+                <h2 id="active-quiz-title">Active Examination Unit</h2>
+                <form id="quiz-runtime-form" onsubmit="processAssessmentCommit(event)">
+                    <div id="dynamic-assessment-questions"></div>
+                    <div class="action-row">
+                        <button type="submit" class="btn-primary">Commit Final Answers</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="student-dashboard-view" class="view-section">
+            <div class="content-card">
+                <h2>Candidate Performance Verification</h2>
+                <p id="student-summary-telemetry" class="summary-highlight-text"></p>
+                <div id="student-breakdown-list"></div>
+                <div class="action-row">
+                    <button class="btn-primary" onclick="terminateSession()">Terminate Evaluation Session</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin-dashboard-view" class="view-section">
+            <div class="content-card">
+                <h2>Administrative Management and Telemetry Overview</h2>
+                <p>The following performance history tracks submitted evaluations. Data metrics are persisted across sessions via local storage components.</p>
+                
+                <div class="admin-control-block">
+                    <label for="new-topic-entry">Publish New Assessment Domain Topic</label>
+                    <div class="inline-input-group">
+                        <input type="text" id="new-topic-entry" placeholder="Example: Embedded Linux Optimizations">
+                        <button type="button" class="btn-primary" onclick="publishCustomTopic()">Publish</button>
+                    </div>
+                </div>
+
+                <h3>Historical Enrollment and Submission Performance Logs</h3>
+                <div id="admin-records-list"></div>
+                
+                <div class="action-row">
+                    <button class="btn-secondary" onclick="purgeStorageLogs()">Reset All Stored Log Databases</button>
+                    <button class="btn-primary" onclick="terminateSession()">Terminate Administrative Session</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
